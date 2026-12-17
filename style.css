@@ -1,0 +1,55 @@
+:root {
+  --text: #1f2328;
+  --muted: #59636e;
+  --line: #e3e6ea;
+  --soft: #f6f8fa;
+  --accent: #0f9d76;
+  font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+main { max-width: 960px; margin: 0 auto; padding: 56px 24px 64px; }
+img, video { display: block; max-width: 100%; }
+a { color: var(--accent); }
+
+/* Title block */
+.title { text-align: center; }
+.title h1 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.25; font-weight: 700; margin: 0 auto; max-width: 860px; }
+.title .name { color: var(--accent); }
+.links { margin-top: 22px; display: flex; gap: 10px; justify-content: center; }
+.btn {
+  display: inline-block; padding: 8px 20px; border-radius: 999px;
+  background: #24292f; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+}
+.btn:hover { background: #3d444d; }
+.btn.disabled { background: #d0d7de; color: #57606a; cursor: default; }
+
+/* Teaser */
+.teaser { margin: 40px 0 0; }
+.teaser video { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+
+figcaption { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+.teaser figcaption { text-align: center; }
+
+/* Sections */
+section { margin-top: 56px; }
+h2 { font-size: 26px; text-align: center; margin: 0 0 18px; }
+h3 { font-size: 19px; margin: 32px 0 12px; display: flex; align-items: center; gap: 10px; }
+section > p { text-align: justify; margin: 0 0 14px; }
+.speed { font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px; padding: 1px 7px; }
+
+/* Result videos */
+.grid { display: grid; gap: 14px; }
+.grid.two { grid-template-columns: 1fr 1fr; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.clip { margin: 0; }
+.clip video { width: 100%; aspect-ratio: 2920 / 1658; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); object-fit: cover; }
+.clip figcaption { text-align: center; margin-top: 6px; color: var(--text); font-size: 13.5px; line-height: 1.45; }
+
+@media (max-width: 720px) {
+  main { padding-top: 36px; }
+  .grid.two, .grid.three { grid-template-columns: 1fr; }
+}

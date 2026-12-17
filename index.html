@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyGhost: Multi-View 3D Pose Staging for Computer-Use Robot Control</title>
+<meta name="description" content="SkyGhost lets Skydive stage robot end-effector poses in 3D, check them in every camera view, and then execute them in a single step.">
+<meta property="og:title" content="SkyGhost">
+<meta property="og:image" content="media/interface.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header class="title">
+  <h1><span class="name">SkyGhost</span>: Multi-View 3D Pose Staging for Computer-Use Robot Control</h1>
+  <div class="links">
+    <!-- TODO: add the paper link once public -->
+    <span class="btn disabled" title="Coming soon">Paper (coming soon)</span>
+    <a class="btn" href="https://github.com/STZheng2002/SkyGhost">Code</a>
+  </div>
+</header>
+
+<figure class="teaser">
+  <video src="media/robocasa-2-5x.mp4" poster="media/robocasa-2-5x.jpg" autoplay muted loop playsinline></video>
+  <figcaption>Skydive operates SkyGhost on <i>PlaceFoodInBowls</i> in RoboCasa365 (5× speed).</figcaption>
+</figure>
+
+<section>
+  <h2>Abstract</h2>
+  <p>Skydive, a computer-use agent, perceives its environment through screenshots and acts through mouse and keyboard input, which opens a new route to robot manipulation. Commanding a 6-DoF end-effector through a 2D interface, however, remains difficult: joystick teleoperation demands continuous closed-loop correction under observation latency, while code-based control requires metric 3D coordinates to be inferred before any action is taken. We present SkyGhost, which introduces multi-view 3D pose staging: the target end-effector pose is specified and verified across camera views before any motion is committed. Skydive stages the pose by placing a translucent ghost gripper in a 3D view of the robot through axis-constrained translation and rotation, numeric entry, or point correspondence across two camera views. Using the calibrated camera intrinsics and extrinsics, the staged pose is projected synchronously into every 2D camera view, including the wrist camera, so that each change to the 3D target is immediately observable in image space. Skydive can therefore assess reachability and anticipate the grasp configuration, namely the approach direction and the finger placement relative to the object, before the robot moves. Correspondence across two views additionally localizes the target in 3D without depth sensing.</p>
+  <p>Staging makes execution efficient. Rather than alternating between execution and correction, as joystick-based and code-based control typically require, Skydive iterates on the staged pose at negligible cost while the robot remains stationary, and then reaches the target with a single execution. A controller tracks the staged pose, and the interface returns updated observations and proprioceptive state, which Skydive verifies before staging the next pose. We demonstrate SkyGhost in simulated RoboCasa365 kitchen tasks and LIBERO tabletop manipulation tasks.</p>
+</section>
+
+<section>
+  <h2>Demonstrations</h2>
+
+  <h3>RoboCasa365 <span class="speed">5×</span></h3>
+  <div class="grid two">
+    <figure class="clip"><video data-src="media/robocasa-open-fridge-5x.mp4" poster="media/robocasa-open-fridge-5x.jpg" muted loop playsinline controls preload="none"></video><figcaption>OpenFridge</figcaption></figure>
+    <figure class="clip"><video data-src="media/robocasa-2-5x.mp4" poster="media/robocasa-2-5x.jpg" muted loop playsinline controls preload="none"></video><figcaption>PlaceFoodInBowls</figcaption></figure>
+  </div>
+
+  <h3>LIBERO <span class="speed">2×</span></h3>
+  <div class="grid three">
+    <figure class="clip"><video data-src="media/libero-1-2x.mp4" poster="media/libero-1.jpg" muted loop playsinline controls preload="none"></video><figcaption>Pick up the black bowl between the plate and the ramekin and place it on the plate</figcaption></figure>
+    <figure class="clip"><video data-src="media/libero-2-2x.mp4" poster="media/libero-2.jpg" muted loop playsinline controls preload="none"></video><figcaption>Pick up the black bowl on the ramekin and place it on the plate</figcaption></figure>
+    <figure class="clip"><video data-src="media/libero-3-2x.mp4" poster="media/libero-3.jpg" muted loop playsinline controls preload="none"></video><figcaption>Pick up the black bowl next to the cookie box and place it on the plate</figcaption></figure>
+    <figure class="clip"><video data-src="media/libero-7-2x.mp4" poster="media/libero-7.jpg" muted loop playsinline controls preload="none"></video><figcaption>Pick up the black bowl on the stove and place it on the plate</figcaption></figure>
+    <figure class="clip"><video data-src="media/libero-5-2x.mp4" poster="media/libero-5.jpg" muted loop playsinline controls preload="none"></video><figcaption>Pick up the black bowl next to the plate and place it on the plate</figcaption></figure>
+    <figure class="clip"><video data-src="media/libero-4-2x.mp4" poster="media/libero-4.jpg" muted loop playsinline controls preload="none"></video><figcaption>Pick up the black bowl on the wooden cabinet and place it on the plate</figcaption></figure>
+  </div>
+</section>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>
